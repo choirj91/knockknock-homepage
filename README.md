@@ -6,7 +6,7 @@
 
 - Next.js 15 (App Router, `output: "export"` 정적 사이트)
 - Tailwind CSS 4
-- Azure Static Web Apps (Free) — `main` 에 push 하면 GitHub Actions 가 빌드·배포
+- Azure Static Web Apps (Free) — `main` 에 push 하면 Azure Pipelines 가 빌드·배포
 - DNS 는 Cloudflare. 루트 `@` CNAME → SWA 기본 호스트, 프록시 끔(DNS 전용)
 - `www` 도 SWA 에 붙어 있고, 기본 도메인이 `knockknock.company` 라서 www·`*.azurestaticapps.net` 은 루트로 301 (Azure 포털 → 사용자 지정 도메인에서 관리)
 
@@ -21,11 +21,11 @@ pnpm build      # out/ 에 정적 파일 생성
 
 ## 배포 (Azure Static Web Apps)
 
-`main` 에 push 하면 끝. `.github/workflows/azure-static-web-apps.yml` 이
-typecheck → build → `out/` 업로드를 한다. 진행 상황은 GitHub Actions 탭.
+`main` 에 push 하면 끝. `azure-pipelines.yml` 이
+typecheck → build → `out/` 업로드를 한다. 진행 상황은 Azure DevOps 프로젝트 `knockknock` 의 Pipelines.
 
 - 리소스: `swa-knockknock-homepage` (리소스 그룹 `rg-homepage-prod-eas`, East Asia, Free)
-- 인증: 리포 시크릿 `AZURE_STATIC_WEB_APPS_API_TOKEN` (이 앱 하나에만 유효한 배포 토큰)
+- 인증: Azure DevOps 변수 그룹 `swa-homepage` 의 비밀 `SWA_DEPLOYMENT_TOKEN` (이 앱 하나에만 유효한 배포 토큰)
 - URL 동작: `public/staticwebapp.config.json` — 폴더는 끝에 `/` 붙여 301, 파일은 그대로, 없는 경로는 404
 - 예산: `infra/budget.json` — 그룹 범위 월 $10, 50%·100% 실제 / 100% 예측 시 메일
 
@@ -82,7 +82,7 @@ typecheck → build → `out/` 업로드를 한다. 진행 상황은 GitHub Acti
 # 1. content/blog/<slug>.md 생성 후 프론트매터 작성
 # 2. 로컬 확인
 pnpm dev
-# 3. 배포 — main 에 push 하면 GitHub Actions 가 알아서 배포
+# 3. 배포 — main 에 push 하면 Azure Pipelines 가 알아서 배포
 git add content/blog/<slug>.md && git commit -m "post: <제목>" && git push
 ```
 

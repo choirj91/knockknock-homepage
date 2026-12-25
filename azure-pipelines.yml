@@ -1,0 +1,67 @@
+# Homepage -> Azure Static Web Apps. Owner setup: README.md and knockknock-console docs/HUMAN.md 6.
+trigger:
+  batch: true # one run at a time
+  branches:
+    include: [main]
+
+pr: none # this repository is public: never build pull requests from forks
+
+pool:
+  vmImage: ubuntu-24.04
+
+stages:
+  # Runs repository code, so it gets no secrets.
+  - stage: build
+    jobs:
+      - job: build
+        variables:
+          # Public client-side values baked into the static export. Set them here, not in the pipeline
+          # UI: an undefined $(NAME) would reach the build as that literal text.
+          NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: ""
+          NEXT_PUBLIC_PADDLE_ENV: ""
+        steps:
+          - checkout: self
+            persistCredentials: false
+
+          - task: UseNode@1
+            inputs:
+              version: 22.x
+
+          # The pnpm version comes from "packageManager" in package.json.
+          - script: |
+              set -euo pipefail
+              corepack enable
+              pnpm install --frozen-lockfile
+              pnpm typecheck
+              pnpm run --if-present test
+              pnpm build
+            displayName: Test and build
+            env:
+              COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+          - publish: out
+            artifact: site
+
+  # Only this stage reads the deployment token, and it runs no repository code.
+  - stage: deploy
+    dependsOn: build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    variables:
+      - group: swa-homepage # SWA_DEPLOYMENT_TOKEN (secret)
+    jobs:
+      - deployment: deploy
+        environment: production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: site
+
+                - task: AzureStaticWebApp@0
+                  inputs:
+                    workingDirectory: $(Pipeline.Workspace)
+                    app_location: site
+                    output_location: ""
+                    skip_app_build: true
+                    azure_static_web_apps_api_token: $(SWA_DEPLOYMENT_TOKEN)
