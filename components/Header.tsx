@@ -2,7 +2,7 @@ import Logo from "./Logo";
 
 const navItems = [
   { href: "/#products", label: "제품" },
-  { href: "/cases/", label: "AI 활용 사례" },
+  { href: "/cases/", label: "활용 사례" },
   { href: "/blog/", label: "불편함 노트" },
   { href: "/#about", label: "회사 소개" },
   { href: "/#contact", label: "문의" },

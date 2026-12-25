@@ -8,7 +8,7 @@ const description =
   "AI와 새 기술로 실제 문제를 푼 사람과 작은 팀의 이야기입니다. 무엇이 불편했고, 어떻게 만들었고, 무엇을 얻었는지 원문을 확인해 정리합니다.";
 
 export const metadata: Metadata = {
-  title: "AI 활용 사례",
+  title: "AI·기술 활용 사례",
   description,
   alternates: { canonical: "/cases/" },
 };
@@ -23,7 +23,7 @@ export default function CasesIndex() {
         <section className="border-b border-navy/10">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-              AI 활용 사례
+              AI·기술 활용 사례
             </h1>
             <p className="mt-5 max-w-2xl leading-relaxed text-navy/70">
               {description}

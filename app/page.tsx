@@ -134,7 +134,7 @@ export default function Home() {
           <section id="cases" className="scroll-mt-16 border-y border-navy/10 bg-white">
             <div className="mx-auto max-w-6xl px-5 py-20">
               <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                AI 활용 사례
+                AI·기술 활용 사례
               </h2>
               <p className="mt-3 max-w-xl leading-relaxed text-navy/65">
                 AI와 새 기술로 실제 문제를 푼 사람과 작은 팀의 이야기입니다.

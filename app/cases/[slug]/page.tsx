@@ -70,7 +70,7 @@ export default async function CasePage({ params }: Props) {
             href="/cases/"
             className="text-sm font-medium text-navy/60 transition hover:text-violet"
           >
-            ← AI 활용 사례
+            ← AI·기술 활용 사례
           </a>
           <p className="mt-7 text-sm font-semibold text-navy/70">
             {article.category}, {formatMonth(article.when)} 사례
