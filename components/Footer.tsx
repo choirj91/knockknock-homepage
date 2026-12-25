@@ -1,4 +1,4 @@
-import { COMPANY_NAME, CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 const links = [
   { href: "/about/", label: "회사 소개" },
@@ -13,7 +13,7 @@ export default function Footer() {
     <footer className="bg-navy text-sm leading-relaxed text-mist/85">
       <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-x-10 gap-y-5 px-5 py-9">
         <div>
-          <p className="font-bold text-mist">{COMPANY_NAME} (Knock Knock Company)</p>
+          <p className="font-bold text-mist">{SITE_NAME} (Knock Knock Company)</p>
           <p>사업자등록번호 441-20-02677</p>
           <p>
             <a

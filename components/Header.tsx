@@ -1,6 +1,6 @@
 import Logo from "./Logo";
 import { getActiveCategories } from "@/lib/cases";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 interface Props {
   /** href of the tab to mark as the current section */
@@ -26,9 +26,12 @@ export default function Header({ current, isDetail = false }: Props) {
       <div className="bg-navy text-mist">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-7 gap-y-3 px-5 py-3">
           <a href="/" className="flex items-center gap-2.5">
-            <Logo size={32} tile="rgba(247, 248, 252, 0.14)" />
-            <span className="text-[21px] font-extrabold tracking-tight">
-              {SITE_NAME}
+            <Logo size={36} tile="rgba(247, 248, 252, 0.14)" />
+            <span className="flex flex-col lg:flex-row lg:items-baseline lg:gap-3">
+              <span className="text-[22px] font-extrabold leading-tight tracking-tight">
+                {SITE_NAME}
+              </span>
+              <span className="text-[13px] text-mist/85">{SITE_TAGLINE}</span>
             </span>
           </a>
           <form

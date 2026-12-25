@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "회사 소개, 낰낰컴퍼니",
+  title: "회사 소개",
   description:
     "낰낰컴퍼니(Knock Knock Company)는 일상의 불편함을 편리함으로 바꾸는 소프트웨어를 만듭니다.",
   alternates: { canonical: "/about/" },

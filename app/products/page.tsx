@@ -5,7 +5,7 @@ import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "낰낰컴퍼니 제품",
+  title: "제품",
   description:
     "낰낰컴퍼니가 만든 제품입니다. 앱 출시 테스터를 구하는 테스터 매치와 준비 중인 맥 앱을 소개합니다.",
   alternates: { canonical: "/products/" },

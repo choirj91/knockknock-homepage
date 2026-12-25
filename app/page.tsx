@@ -14,7 +14,7 @@ import {
 import { products } from "@/data/products";
 import { getAllPosts } from "@/lib/blog";
 import { countTopics, getActiveCategories, getAllCases } from "@/lib/cases";
-import { COMPANY_NAME, SITE_NAME, SITE_URL, sharedOpenGraph } from "@/lib/site";
+import { SITE_NAME, SITE_URL, sharedOpenGraph } from "@/lib/site";
 
 const NEW_COUNT = 5;
 const FASTEST_COUNT = 6;
@@ -33,7 +33,7 @@ const jsonLd = {
   "@type": "WebSite",
   name: SITE_NAME,
   url: `${SITE_URL}/`,
-  publisher: { "@type": "Organization", name: COMPANY_NAME, url: `${SITE_URL}/` },
+  publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
 };
 
 export default function Home() {
@@ -116,7 +116,7 @@ export default function Home() {
 
         <Box
           id="products"
-          title={`${COMPANY_NAME} 제품`}
+          title={`${SITE_NAME} 제품`}
           more={{ href: "/products/", label: "제품 더 보기" }}
           className="lg:col-span-2"
         >
