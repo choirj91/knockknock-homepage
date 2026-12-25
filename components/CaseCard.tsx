@@ -1,6 +1,12 @@
 import { coverUrl, formatMonth, type CaseMeta } from "@/lib/cases";
 
-export default function CaseCard({ item }: { item: CaseMeta }) {
+interface Props {
+  item: CaseMeta;
+  /** h2 directly under a page title, h3 inside a titled section */
+  heading?: "h2" | "h3";
+}
+
+export default function CaseCard({ item, heading: Heading = "h3" }: Props) {
   return (
     <a href={`/cases/${item.slug}/`} className="group block">
       {/* The title below says the same thing, so the image is decorative here. */}
@@ -17,9 +23,9 @@ export default function CaseCard({ item }: { item: CaseMeta }) {
         <span className="font-semibold text-navy/80">{item.category}</span>
         <span className="text-navy/60">{formatMonth(item.when)} 사례</span>
       </p>
-      <h3 className="mt-2 text-lg font-bold leading-snug tracking-tight break-keep transition group-hover:text-violet">
+      <Heading className="mt-2 text-lg font-bold leading-snug tracking-tight break-keep transition group-hover:text-violet">
         {item.title}
-      </h3>
+      </Heading>
       <p className="mt-2 line-clamp-2 text-sm leading-relaxed break-keep text-navy/65">
         {item.summary}
       </p>

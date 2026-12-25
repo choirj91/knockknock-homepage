@@ -11,6 +11,14 @@ export const metadata: Metadata = {
   title: "AI·기술 활용 사례",
   description,
   alternates: { canonical: "/cases/" },
+  openGraph: {
+    type: "website",
+    siteName: "낰낰컴퍼니",
+    locale: "ko_KR",
+    url: "https://knockknock.company/cases/",
+    title: "AI·기술 활용 사례",
+    description,
+  },
 };
 
 export default function CasesIndex() {
@@ -37,7 +45,7 @@ export default function CasesIndex() {
             <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {cases.map((item) => (
                 <li key={item.slug}>
-                  <CaseCard item={item} />
+                  <CaseCard item={item} heading="h2" />
                 </li>
               ))}
             </ul>

@@ -76,7 +76,7 @@ function toArticleHtml(markdown: string): string {
     .replace(
       /<p><img src="([^"]+)" alt="([^"]*)">\s*<em>([\s\S]*?)<\/em><\/p>/g,
       (_, src, alt, caption) =>
-        `<figure><a href="${src}" aria-label="그림 크게 보기"><img src="${src}" alt="${alt}" width="1600" height="900" loading="lazy" decoding="async"></a><figcaption>${caption}</figcaption></figure>`,
+        `<figure><a href="${src}"><img src="${src}" alt="${alt}" width="1600" height="900" loading="lazy" decoding="async"><span class="sr-only">그림 크게 보기</span></a><figcaption>${caption}</figcaption></figure>`,
     )
     // The first figure is the cover, visible on load, so it must not be lazy.
     .replace('loading="lazy"', 'fetchpriority="high"')
