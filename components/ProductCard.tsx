@@ -33,7 +33,12 @@ function ArrowIcon() {
   );
 }
 
-export default function ProductCard({ product }: { product: Product }) {
+interface Props {
+  product: Product;
+  heading?: "h2" | "h3";
+}
+
+export default function ProductCard({ product, heading: Heading = "h3" }: Props) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white transition duration-300 hover:border-violet/50 hover:shadow-xl hover:shadow-navy/10">
       {/* cover */}
@@ -55,7 +60,7 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-bold tracking-tight">
+        <Heading className="text-xl font-bold tracking-tight">
           {product.url ? (
             <a
               href={product.url}
@@ -68,7 +73,7 @@ export default function ProductCard({ product }: { product: Product }) {
           ) : (
             product.name
           )}
-        </h3>
+        </Heading>
         <p className="mt-1 text-sm font-semibold text-violet">
           {product.tagline}
         </p>

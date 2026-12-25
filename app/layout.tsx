@@ -1,30 +1,21 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+  sharedOpenGraph,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://knockknock.company"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "낰낰컴퍼니 — 똑똑한 회사",
-    template: "%s | 낰낰컴퍼니",
+    default: `${SITE_NAME}, ${SITE_TAGLINE}`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "낰낰컴퍼니(Knock Knock Company)는 일상의 불편함을 편리함으로 바꾸는 소프트웨어를 만듭니다. 똑똑, 문을 두드리면 편리한 삶이 열립니다.",
-  keywords: [
-    "낰낰컴퍼니",
-    "Knock Knock Company",
-    "테스터 매치",
-    "Tester Match",
-    "소프트웨어",
-  ],
-  openGraph: {
-    type: "website",
-    locale: "ko_KR",
-    url: "https://knockknock.company",
-    siteName: "낰낰컴퍼니",
-    title: "낰낰컴퍼니 — 똑똑한 회사",
-    description:
-      "일상의 불편함을 편리함으로 바꾸는 소프트웨어를 만듭니다.",
-  },
+  description: SITE_DESCRIPTION,
+  openGraph: sharedOpenGraph,
 };
 
 export default function RootLayout({

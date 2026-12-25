@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 import { toIsoDate } from "@/lib/blog";
+import { categories, categoryByName, type Category } from "@/lib/categories";
 
 const CASES_DIR = path.join(process.cwd(), "content/cases");
 const CASE_MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -17,11 +18,44 @@ export interface CaseMeta {
   when: string;
   category: string;
   tags: string[];
+  /** Short name for narrow lists */
+  name: string;
+  topics: Record<TopicKind, string[]>;
+  /** Time to the first working version, only when the sources state it */
+  built: { label: string; days: number } | null;
+  /** Shown as the lead story on the home page */
+  featured: boolean;
+  /** First sentence of the insight section */
+  insight: string | null;
 }
+
+export type TopicKind = "tech" | "maker" | "field";
 
 export interface CaseArticle extends CaseMeta {
   html: string;
   readingMinutes: number;
+}
+
+function stringList(value: unknown, key: string, file: string): string[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) {
+    throw new Error(`content/cases/${file}: ${key} 는 [값, 값] 배열이어야 합니다`);
+  }
+  return value.map(String);
+}
+
+function parseBuilt(value: unknown, file: string): CaseMeta["built"] {
+  if (value === undefined) return null;
+  const { label, days } = (value ?? {}) as { label?: unknown; days?: unknown };
+  if (typeof label !== "string" || typeof days !== "number") {
+    throw new Error(`content/cases/${file}: built 는 { label, days } 여야 합니다`);
+  }
+  return { label, days };
+}
+
+function firstInsight(body: string): string | null {
+  const bold = body.match(/## 이 사례에서 얻은 인사이트\s+\*\*([^*]+)\*\*/);
+  return bold ? (bold[1].match(/^.*?[.?!](?=\s|$)/)?.[0] ?? bold[1]) : null;
 }
 
 function parse(file: string): { meta: CaseMeta; body: string } {
@@ -29,13 +63,15 @@ function parse(file: string): { meta: CaseMeta; body: string } {
     fs.readFileSync(path.join(CASES_DIR, file), "utf8"),
   );
 
-  for (const key of ["title", "summary", "date", "when", "category"] as const) {
+  for (const key of ["title", "summary", "date", "when", "category", "name"] as const) {
     if (!data[key]) throw new Error(`content/cases/${file}: '${key}' 누락`);
   }
   const when = String(data.when);
   if (!CASE_MONTH.test(when)) {
     throw new Error(`content/cases/${file}: when 은 "YYYY-MM" 이어야 합니다`);
   }
+
+  categoryByName(String(data.category));
 
   return {
     meta: {
@@ -45,7 +81,16 @@ function parse(file: string): { meta: CaseMeta; body: string } {
       date: toIsoDate(data.date),
       when,
       category: String(data.category),
-      tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+      tags: stringList(data.tags, "tags", file),
+      name: String(data.name),
+      topics: {
+        tech: stringList(data.tech, "tech", file),
+        maker: stringList(data.maker, "maker", file),
+        field: stringList(data.field, "field", file),
+      },
+      built: parseBuilt(data.built, file),
+      featured: data.featured === true,
+      insight: firstInsight(content),
     },
     body: content,
   };
@@ -108,6 +153,23 @@ export function getCase(slug: string): CaseArticle | null {
     // 한국어 기준 분당 약 500자
     readingMinutes: Math.max(1, Math.round(body.replace(/\s/g, "").length / 500)),
   };
+}
+
+export function getActiveCategories(): Category[] {
+  const used = new Set(getAllCases().map((c) => c.category));
+  return categories.filter((c) => used.has(c.name));
+}
+
+/** Topic values with the number of articles, most used first. */
+export function countTopics(kind: TopicKind): { name: string; count: number }[] {
+  const names = getAllCases().flatMap((c) => c.topics[kind]);
+  return [...new Set(names)]
+    .map((name) => ({ name, count: names.filter((n) => n === name).length }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ko"));
+}
+
+export function thumbUrl(slug: string): string {
+  return `/cases/${slug}/thumb.webp`;
 }
 
 export function coverUrl(slug: string): string {

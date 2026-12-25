@@ -171,3 +171,10 @@ body {
 .prose-case pre {
   white-space: pre-wrap;
 }
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+}

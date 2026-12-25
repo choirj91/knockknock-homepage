@@ -52,4 +52,28 @@ export const products: Product[] = [
       },
     ],
   },
+  {
+    slug: "mac-storage-clean",
+    name: "Mac Storage Clean",
+    nameEn: "Mac Storage Clean",
+    tagline: "한 번에 맥 저장공간 정리",
+    description:
+      "큰 파일, 중복 파일, 개발 도구가 남긴 캐시를 찾아 한 번에 정리하는 macOS 앱입니다. 기술 지식이 없어도 쓸 수 있게 만들었습니다.",
+    status: "coming-soon",
+    tags: ["macOS", "저장공간", "정리"],
+    cover: "from-navy to-violet",
+    monogram: "SC",
+  },
+  {
+    slug: "knockly",
+    name: "Knockly",
+    nameEn: "Knockly",
+    tagline: "알림을 마우스 커서 바로 옆에",
+    description:
+      "모든 앱의 알림을 마우스 커서 바로 옆에 띄워 주는 macOS 메뉴바 앱입니다. 리마인더, 집중 타이머, 빠른 메모까지 커서 한곳에서 처리합니다.",
+    status: "coming-soon",
+    tags: ["macOS", "메뉴바", "알림"],
+    cover: "from-periwinkle to-violet",
+    monogram: "KL",
+  },
 ];

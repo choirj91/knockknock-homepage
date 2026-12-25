@@ -48,7 +48,7 @@ export default async function BlogPost({ params }: Props) {
 
   return (
     <>
-      <Header />
+      <Header current="/blog/" isDetail />
       <main>
         <article>
           <div className="border-b border-navy/10">

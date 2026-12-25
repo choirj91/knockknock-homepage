@@ -10,6 +10,12 @@
 - DNS 는 Cloudflare. 루트 `@` CNAME → SWA 기본 호스트, 프록시 끔(DNS 전용)
 - `www` 도 SWA 에 붙어 있고, 기본 도메인이 `knockknock.company` 라서 www·`*.azurestaticapps.net` 은 루트로 301 (Azure 포털 → 사용자 지정 도메인에서 관리)
 
+## 화면
+
+- `/` 뉴스 포털 메인 (`components/Portal.tsx`), `/category/<slug>/` 분야별, `/search/` 검색 (`/search-index.json` 을 브라우저에서 찾음)
+- `/about/` 회사 소개, `/products/` 제품, `/editorial/` 편집 원칙과 정정 요청
+- 사이트 이름과 설명은 `lib/site.ts` 한 곳에서 바꾼다
+
 ## 개발
 
 ```bash
@@ -122,6 +128,8 @@ AdSense 가 "가치 없는 콘텐츠"로 두 번 반려한 이력이 있다. 뉴
 다섯 단계(리서치, 작성, 인사이트, 그림, 최종 검토)를 거치고, 검토를 통과한 글만
 `../homepage-redesign-proposal/tools/publish.py` 로 옮긴다.
 
-- 프론트매터: `title`, `summary`, `date`(실제로 올린 날), `when`(사례가 일어난 달, `"YYYY-MM"`), `category`, `tags`
-- 그림: `public/cases/<slug>/hero.webp`, `1.webp`, `2.webp`, 공유용 `og.jpg`
+- 프론트매터: `title`, `summary`, `date`(실제로 올린 날), `when`(사례가 일어난 달, `"YYYY-MM"`), `category`(`lib/categories.ts` 에 있는 값), `tags`, `name`(짧은 이름)
+- 주제: `tech`, `maker`, `field` (배열). 선택: `built: { label, days }`(첫 버전까지 걸린 시간), `featured: true`(메인 대표 사례, 한 편만)
+- 그림: `public/cases/<slug>/hero.webp`, `1.webp`, `2.webp`, 작은 목록용 `thumb.webp`, 공유용 `og.jpg`
+- 글이 3편 미만인 분야 페이지는 noindex 이고 sitemap 에서 빠진다
 - 목록은 사례가 일어난 달의 최신순으로 나온다

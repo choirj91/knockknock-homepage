@@ -1,35 +1,79 @@
 import Logo from "./Logo";
+import { getActiveCategories } from "@/lib/cases";
+import { SITE_NAME } from "@/lib/site";
 
-const navItems = [
-  { href: "/#products", label: "제품" },
-  { href: "/cases/", label: "활용 사례" },
-  { href: "/blog/", label: "불편함 노트" },
-  { href: "/#about", label: "회사 소개" },
-  { href: "/#contact", label: "문의" },
-];
+interface Props {
+  /** href of the tab to mark as the current section */
+  current?: string;
+  /** The page sits inside that section rather than being its list page */
+  isDetail?: boolean;
+}
 
-export default function Header() {
+export default function Header({ current, isDetail = false }: Props) {
+  const tabs = [
+    { href: "/", label: "홈" },
+    ...getActiveCategories().map((c) => ({
+      href: `/category/${c.slug}/`,
+      label: c.name,
+    })),
+    { href: "/blog/", label: "불편함 노트" },
+    { href: "/products/", label: "제품" },
+    { href: "/about/", label: "회사 소개" },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 border-b border-navy/5 bg-mist/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 pt-3 pb-1 sm:h-16 sm:flex-nowrap sm:py-0">
-        <a href="/" className="flex items-center gap-3">
-          <Logo />
-          <span className="text-[17px] font-extrabold tracking-tight">
-            낰낰컴퍼니
-          </span>
-        </a>
-        <nav className="-mx-2 flex w-full items-center justify-between whitespace-nowrap sm:mx-0 sm:w-auto sm:gap-2">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="rounded-lg px-2 py-2 text-[13px] font-medium sm:px-3 sm:text-sm text-navy/60 transition hover:text-navy"
+    <header>
+      <div className="bg-navy text-mist">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-7 gap-y-3 px-5 py-3">
+          <a href="/" className="flex items-center gap-2.5">
+            <Logo size={32} tile="rgba(247, 248, 252, 0.14)" />
+            <span className="text-[21px] font-extrabold tracking-tight">
+              {SITE_NAME}
+            </span>
+          </a>
+          <form
+            action="/search/"
+            role="search"
+            className="flex w-full overflow-hidden rounded bg-white text-navy focus-within:ring-2 focus-within:ring-periwinkle sm:w-[460px]"
+          >
+            <input
+              type="search"
+              name="q"
+              required
+              aria-label="사례 검색"
+              placeholder="문제, 기술, 만든 사람 검색"
+              className="min-w-0 flex-1 px-3.5 py-2.5 text-base outline-none placeholder:text-navy/65 sm:text-[15px]"
+            />
+            <button
+              type="submit"
+              className="bg-periwinkle px-4 text-[15px] font-bold transition hover:bg-mist focus-visible:-outline-offset-3 focus-visible:outline-navy"
             >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+              검색
+            </button>
+          </form>
+        </div>
       </div>
+      <nav aria-label="주요 메뉴" className="border-b border-navy/15 bg-white">
+        <ul className="mx-auto flex max-w-[1200px] gap-x-6 overflow-x-auto whitespace-nowrap px-5 text-[15px] font-semibold">
+          {tabs.map((tab) => (
+            <li key={tab.href}>
+              <a
+                href={tab.href}
+                aria-current={
+                  tab.href !== current ? undefined : isDetail ? "true" : "page"
+                }
+                className={`block border-b-[3px] pb-2.5 pt-3 transition focus-visible:-outline-offset-3 ${
+                  tab.href === current
+                    ? "border-navy"
+                    : "border-transparent hover:border-periwinkle"
+                }`}
+              >
+                {tab.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

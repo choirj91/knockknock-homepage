@@ -4,9 +4,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CaseCard from "@/components/CaseCard";
 import { formatDate } from "@/lib/blog";
+import { categoryHref } from "@/lib/categories";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { formatMonth, getAllCases, getCase } from "@/lib/cases";
 
-const SITE_URL = "https://knockknock.company";
 const RELATED_COUNT = 3;
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/cases/${slug}/` },
     openGraph: {
       type: "article",
-      siteName: "낰낰컴퍼니",
+      siteName: SITE_NAME,
       locale: "ko_KR",
       title: article.title,
       description: article.summary,
@@ -65,17 +66,17 @@ export default async function CasePage({ params }: Props) {
 
   return (
     <>
-      <Header />
+      <Header current={categoryHref(article.category)} isDetail />
       <main>
         <article className="mx-auto max-w-3xl px-5 py-12 sm:py-16">
-          <a
-            href="/cases/"
-            className="text-sm font-medium text-navy/60 transition hover:text-violet"
-          >
-            ← AI·기술 활용 사례
-          </a>
-          <p className="mt-7 text-sm font-semibold text-navy/70">
-            {article.category}, {formatMonth(article.when)} 사례
+          <p className="text-sm font-semibold text-navy/70">
+            <a
+              href={categoryHref(article.category)}
+              className="underline-offset-4 hover:underline"
+            >
+              {article.category}
+            </a>
+            , {formatMonth(article.when)} 사례
           </p>
           <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-balance break-keep sm:text-[2.6rem]">
             {article.title}
