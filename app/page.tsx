@@ -1,8 +1,12 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CaseCard from "@/components/CaseCard";
 import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
 import { getAllPosts, formatDate } from "@/lib/blog";
+import { getAllCases } from "@/lib/cases";
+
+const HOME_CASE_COUNT = 6;
 
 const values = [
   {
@@ -74,6 +78,7 @@ function KnockRipple({ className = "" }: { className?: string }) {
 
 export default function Home() {
   const posts = getAllPosts();
+  const cases = getAllCases().slice(0, HOME_CASE_COUNT);
 
   return (
     <>
@@ -123,6 +128,34 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Cases */}
+        {cases.length > 0 && (
+          <section id="cases" className="scroll-mt-16 border-y border-navy/10 bg-white">
+            <div className="mx-auto max-w-6xl px-5 py-20">
+              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                AI 활용 사례
+              </h2>
+              <p className="mt-3 max-w-xl leading-relaxed text-navy/65">
+                AI와 새 기술로 실제 문제를 푼 사람과 작은 팀의 이야기입니다.
+                무엇을 어떻게 바꿨고 무엇을 얻었는지 정리합니다.
+              </p>
+              <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {cases.map((item) => (
+                  <li key={item.slug}>
+                    <CaseCard item={item} />
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="/cases/"
+                className="mt-10 inline-block text-sm font-semibold underline decoration-violet underline-offset-4 transition hover:text-violet"
+              >
+                사례 전체 보기
+              </a>
+            </div>
+          </section>
+        )}
 
         {/* Products */}
         <section id="products" className="scroll-mt-16">

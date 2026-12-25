@@ -26,7 +26,7 @@ export interface Post extends PostMeta {
  * YAML 은 따옴표 없는 `date: 2026-08-30` 을 Date 로 파싱한다.
  * 문자열로 쓰든 안 쓰든 `YYYY-MM-DD` 로 맞춘다.
  */
-function toIsoDate(value: unknown): string {
+export function toIsoDate(value: unknown): string {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   const s = String(value).trim();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) {

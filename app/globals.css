@@ -121,3 +121,53 @@ body {
   font-weight: 700;
   color: var(--color-navy);
 }
+
+/* 사례 글 — 그림, 넓은 표, 질문형 소제목이 많은 긴 글 */
+.prose-case {
+  font-size: 1.0625rem;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.prose-case h2 {
+  margin-top: 2.4em;
+  padding-top: 1em;
+  border-top: 2px solid var(--color-navy);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.prose-case h3 {
+  line-height: 1.5;
+}
+.prose-case a {
+  color: var(--color-navy);
+  text-decoration-color: var(--color-violet);
+}
+.prose-case figure {
+  margin: 2em 0;
+}
+.prose-case figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--color-navy) 12%, transparent);
+}
+.prose-case figcaption {
+  margin-top: 0.6em;
+  font-size: 0.86em;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-navy) 70%, transparent);
+}
+.prose-case .table-scroll {
+  overflow-x: auto;
+}
+.prose-case table {
+  line-height: 1.6;
+}
+.prose-case th,
+.prose-case td {
+  min-width: 7.5em;
+  vertical-align: top;
+}
+.prose-case pre {
+  white-space: pre-wrap;
+}

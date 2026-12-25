@@ -114,3 +114,14 @@ AdSense 가 "가치 없는 콘텐츠"로 두 번 반려한 이력이 있다. 뉴
 
 수치는 반드시 원문을 확인하고 쓴다. 널리 인용되지만 출처가 특정되지 않는
 수치는 본문에서 빼고 "확인하지 못한 것"에 적는다.
+
+## AI 활용 사례
+
+`content/cases/*.md` 파일 하나 = 사례 글 하나 (`/cases/<slug>/`). 불편함 노트와 달리 AI 와 새 기술로
+실제 문제를 푼 사람과 작은 팀의 이야기를 다룬다. 원고는 `../homepage-redesign-proposal/prompts/` 의
+다섯 단계(리서치, 작성, 인사이트, 그림, 최종 검토)를 거치고, 검토를 통과한 글만
+`../homepage-redesign-proposal/tools/publish.py` 로 옮긴다.
+
+- 프론트매터: `title`, `summary`, `date`(실제로 올린 날), `when`(사례가 일어난 달, `"YYYY-MM"`), `category`, `tags`
+- 그림: `public/cases/<slug>/hero.webp`, `1.webp`, `2.webp`, 공유용 `og.jpg`
+- 목록은 사례가 일어난 달의 최신순으로 나온다
