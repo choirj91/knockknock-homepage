@@ -57,7 +57,8 @@ export default function Header({ current, isDetail = false }: Props) {
         </div>
       </div>
       <nav aria-label="주요 메뉴" className="border-b border-navy/15 bg-white">
-        <ul className="mx-auto flex max-w-[1200px] gap-x-6 overflow-x-auto whitespace-nowrap px-5 text-[15px] font-semibold">
+        {/* Link styles sit on the list: every page repeats this menu twice, as markup and as data. */}
+        <ul className="mx-auto flex max-w-[1200px] gap-x-6 overflow-x-auto whitespace-nowrap px-5 text-[15px] font-semibold [&_a]:block [&_a]:border-b-[3px] [&_a]:border-transparent [&_a]:pb-2.5 [&_a]:pt-3 [&_a]:transition [&_a:focus-visible]:-outline-offset-3 [&_a:hover]:border-periwinkle [&_a[aria-current]]:border-navy">
           {tabs.map((tab) => (
             <li key={tab.href}>
               <a
@@ -65,11 +66,6 @@ export default function Header({ current, isDetail = false }: Props) {
                 aria-current={
                   tab.href !== current ? undefined : isDetail ? "true" : "page"
                 }
-                className={`block border-b-[3px] pb-2.5 pt-3 transition focus-visible:-outline-offset-3 ${
-                  tab.href === current
-                    ? "border-navy"
-                    : "border-transparent hover:border-periwinkle"
-                }`}
               >
                 {tab.label}
               </a>

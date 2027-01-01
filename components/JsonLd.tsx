@@ -1,4 +1,6 @@
-export default function JsonLd({ data }: { data: object }) {
+/** One block for everything schema.org should know about the page. */
+export default function JsonLd({ nodes }: { nodes: object[] }) {
+  const data = { "@context": "https://schema.org", "@graph": nodes };
   return (
     <script
       type="application/ld+json"

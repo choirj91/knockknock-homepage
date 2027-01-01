@@ -9,7 +9,7 @@ import { categoryHref } from "@/lib/categories";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { formatMonth, getAllCases, getCase } from "@/lib/cases";
 import { neighborCases, relatedCases } from "@/lib/related";
-import { articleJsonLd, breadcrumbJsonLd, sourcesOf } from "@/lib/structured-data";
+import { articleNode, breadcrumbNode, sourcesOf } from "@/lib/structured-data";
 
 const RELATED_COUNT = 3;
 
@@ -83,14 +83,9 @@ export default async function CasePage({ params }: Props) {
             읽는 데 {article.readingMinutes}분
           </p>
           {article.tags.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-1.5">
+            <ul className="mt-4 flex flex-wrap gap-1.5 text-xs font-medium text-navy/80 *:rounded-full *:bg-periwinkle/25 *:px-2.5 *:py-1">
               {article.tags.map((t) => (
-                <li
-                  key={t}
-                  className="rounded-full bg-periwinkle/25 px-2.5 py-1 text-xs font-medium text-navy/80"
-                >
-                  {t}
-                </li>
+                <li key={t}>{t}</li>
               ))}
             </ul>
           )}
@@ -119,25 +114,19 @@ export default async function CasePage({ params }: Props) {
           {(newer || older) && (
             <nav
               aria-label={`${article.category} 사례 이어 보기`}
-              className="mt-8 grid gap-4 sm:grid-cols-2"
+              className="mt-8 grid gap-4 sm:grid-cols-2 *:rounded-lg *:bg-white *:p-4 *:font-semibold *:leading-snug *:break-keep *:ring-1 *:ring-navy/10 *:transition *:hover:ring-violet"
             >
               {[
-                { label: "앞 사례", item: newer },
-                { label: "다음 사례", item: older },
+                { label: `${article.category}, 앞 사례`, item: newer },
+                { label: `${article.category}, 다음 사례`, item: older },
               ].map(
                 ({ label, item }) =>
                   item && (
-                    <a
-                      key={label}
-                      href={`/cases/${item.slug}/`}
-                      className="group rounded-lg bg-white p-4 ring-1 ring-navy/10 transition hover:ring-violet"
-                    >
-                      <span className="text-[13px] text-navy/70">
-                        {article.category}, {label}
+                    <a key={label} href={`/cases/${item.slug}/`}>
+                      <span className="mb-1 block text-[13px] font-normal text-navy/70">
+                        {label}
                       </span>
-                      <span className="mt-1 block font-semibold leading-snug break-keep underline-offset-4 group-hover:underline">
-                        {item.title}
-                      </span>
+                      {item.title}
                     </a>
                   ),
               )}
@@ -164,25 +153,25 @@ export default async function CasePage({ params }: Props) {
       </main>
       <Footer />
       <JsonLd
-        data={articleJsonLd({
-          type: "Article",
-          title: article.title,
-          summary: article.summary,
-          path: `/cases/${slug}/`,
-          published: article.date,
-          modified: article.updated ?? article.date,
-          section: article.category,
-          keywords: article.tags,
-          image: `/cases/${slug}/og.jpg`,
-          sources: sourcesOf(article.html),
-        })}
-      />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "홈", path: "/" },
-          { name: article.category, path: categoryHref(article.category) },
-          { name: article.title },
-        ])}
+        nodes={[
+          articleNode({
+            type: "Article",
+            title: article.title,
+            summary: article.summary,
+            path: `/cases/${slug}/`,
+            published: article.date,
+            modified: article.updated ?? article.date,
+            section: article.category,
+            keywords: article.tags,
+            image: `/cases/${slug}/og.jpg`,
+            sources: sourcesOf(article.html),
+          }),
+          breadcrumbNode([
+            { name: "홈", path: "/" },
+            { name: article.category, path: categoryHref(article.category) },
+            { name: article.title },
+          ]),
+        ]}
       />
     </>
   );

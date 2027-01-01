@@ -9,7 +9,7 @@ import { getActiveCategories, getAllCases } from "@/lib/cases";
 import { categoryHref, MIN_INDEXED_CASES } from "@/lib/categories";
 import { pageMetadata } from "@/lib/metadata";
 import { pageHref, slicePage } from "@/lib/pagination";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbNode } from "@/lib/structured-data";
 
 interface Props {
   slug: string;
@@ -75,7 +75,7 @@ export default function CategoryPage({ slug, page }: Props) {
       </main>
       <Footer />
       <JsonLd
-        data={breadcrumbJsonLd([{ name: "홈", path: "/" }, { name: category.name }])}
+        nodes={[breadcrumbNode([{ name: "홈", path: "/" }, { name: category.name }])]}
       />
     </>
   );

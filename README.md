@@ -131,5 +131,21 @@ AdSense 가 "가치 없는 콘텐츠"로 두 번 반려한 이력이 있다. 뉴
 - 프론트매터: `title`, `summary`, `date`(실제로 올린 날), `when`(사례가 일어난 달, `"YYYY-MM"`), `category`(`lib/categories.ts` 에 있는 값), `tags`, `name`(짧은 이름)
 - 주제: `tech`, `maker`, `field` (배열). 선택: `built: { label, days }`(첫 버전까지 걸린 시간), `featured: true`(메인 대표 사례, 한 편만)
 - 그림: `public/cases/<slug>/hero.avif`, `1.avif`, `2.avif`, 작은 목록용 `thumb.webp`, 공유용 `og.jpg`
+- 글 내용을 고쳤으면 `updated: YYYY-MM-DD`(실제로 고친 날)를 더한다. 화면, 구조화 데이터, sitemap 의 날짜가 함께 바뀐다. 그림 형식이나 오타만 바꿨을 때는 쓰지 않는다
 - 글이 3편 미만인 분야 페이지는 noindex 이고 sitemap 에서 빠진다
 - 목록은 사례가 일어난 달의 최신순으로 나온다
+
+## 검색
+
+- 목록은 한 쪽에 30편(`lib/pagination.ts`): `/cases/`, `/cases/page/2/`, `/category/<slug>/page/2/`
+- 구조화 데이터는 `lib/structured-data.ts`. 글 맨 아래 "출처" 항목의 링크가 `citation` 으로 들어간다
+- `/sitemap.xml` 은 모든 글과 그림, `/rss.xml` 은 최근 100편, `/llms.txt` 는 사이트 안내
+- 빌드 뒤 확인: `pnpm build && pnpm check:seo` (canonical, JSON-LD, 깨진 링크, 글까지의 클릭 수, 용량)
+- 배포 뒤 빙과 네이버에 알리기(IndexNow). 그날부터 새로 올리거나 고친 주소만 보낸다
+
+```bash
+node scripts/indexnow.mjs --since 2027-01-02          # 보낼 목록 확인
+node scripts/indexnow.mjs --since 2027-01-02 --send   # 전송
+```
+
+키는 `public/<키>.txt` 이며 사이트에 공개되는 값이다. 바꿀 때는 새 파일을 먼저 배포한다.

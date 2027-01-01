@@ -6,11 +6,10 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-const CONTEXT = "https://schema.org";
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
-/** Publisher and author of every article. The author page is the company page. */
-const organizationRef = {
+/** Author of every article. The author page is the company page. */
+const author = {
   "@type": "Organization",
   "@id": ORGANIZATION_ID,
   name: SITE_NAME,
@@ -36,37 +35,33 @@ interface ArticleInfo {
 }
 
 /** Home page only: Google reads the site name from here. */
-export function homeJsonLd() {
-  return {
-    "@context": CONTEXT,
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        name: SITE_NAME,
-        alternateName: [SITE_ALTERNATE_NAME, new URL(SITE_URL).hostname],
-        url: `${SITE_URL}/`,
-        description: SITE_DESCRIPTION,
-        inLanguage: SITE_LANGUAGE,
-        publisher: { "@id": ORGANIZATION_ID },
-      },
-      {
-        "@type": "Organization",
-        "@id": ORGANIZATION_ID,
-        name: SITE_NAME,
-        alternateName: SITE_ALTERNATE_NAME,
-        url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/brand/logo.png`,
-        publishingPrinciples: `${SITE_URL}/editorial/`,
-      },
-    ],
-  };
+export function homeNodes() {
+  return [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      alternateName: [SITE_ALTERNATE_NAME, new URL(SITE_URL).hostname],
+      url: `${SITE_URL}/`,
+      description: SITE_DESCRIPTION,
+      inLanguage: SITE_LANGUAGE,
+      publisher: { "@id": ORGANIZATION_ID },
+    },
+    {
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      name: SITE_NAME,
+      alternateName: SITE_ALTERNATE_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/brand/logo.png`,
+      publishingPrinciples: `${SITE_URL}/editorial/`,
+    },
+  ];
 }
 
-export function articleJsonLd(article: ArticleInfo) {
+export function articleNode(article: ArticleInfo) {
   const url = `${SITE_URL}${article.path}`;
   return {
-    "@context": CONTEXT,
     "@type": article.type,
     headline: article.title,
     description: article.summary,
@@ -76,9 +71,9 @@ export function articleJsonLd(article: ArticleInfo) {
     inLanguage: SITE_LANGUAGE,
     articleSection: article.section,
     keywords: article.keywords,
-    author: organizationRef,
-    publisher: organizationRef,
-    publishingPrinciples: `${SITE_URL}/editorial/`,
+    author,
+    // Same organization as the author above, so the id is enough.
+    publisher: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: url,
     ...(article.sources.length > 0 && {
       citation: article.sources.map((s) => ({
@@ -91,9 +86,8 @@ export function articleJsonLd(article: ArticleInfo) {
 }
 
 /** The last step is the page itself, so it carries no address. */
-export function breadcrumbJsonLd(steps: { name: string; path?: string }[]) {
+export function breadcrumbNode(steps: { name: string; path?: string }[]) {
   return {
-    "@context": CONTEXT,
     "@type": "BreadcrumbList",
     itemListElement: steps.map(({ name, path }, i) => ({
       "@type": "ListItem",

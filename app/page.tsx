@@ -16,7 +16,7 @@ import { products } from "@/data/products";
 import { getAllPosts } from "@/lib/blog";
 import { countTopics, getActiveCategories, getAllCases } from "@/lib/cases";
 import { SITE_NAME, sharedOpenGraph } from "@/lib/site";
-import { homeJsonLd } from "@/lib/structured-data";
+import { homeNodes } from "@/lib/structured-data";
 
 const NEW_COUNT = 5;
 const FASTEST_COUNT = 6;
@@ -134,7 +134,7 @@ export default function Home() {
         </Box>
       </main>
       <Footer />
-      <JsonLd data={homeJsonLd()} />
+      <JsonLd nodes={homeNodes()} />
     </div>
   );
 }

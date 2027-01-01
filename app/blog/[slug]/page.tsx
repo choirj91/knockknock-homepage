@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { getAllPosts, getPost, formatDate } from "@/lib/blog";
 import { SITE_URL, sharedOpenGraph } from "@/lib/site";
-import { articleJsonLd, breadcrumbJsonLd, sourcesOf } from "@/lib/structured-data";
+import { articleNode, breadcrumbNode, sourcesOf } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -111,24 +111,24 @@ export default async function BlogPost({ params }: Props) {
       </main>
       <Footer />
       <JsonLd
-        data={articleJsonLd({
-          type: "BlogPosting",
-          title: post.title,
-          summary: post.summary,
-          path: `/blog/${slug}/`,
-          published: post.date,
-          modified: post.date,
-          section: post.category,
-          keywords: post.tags,
-          sources: sourcesOf(post.html),
-        })}
-      />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "홈", path: "/" },
-          { name: "불편함 노트", path: "/blog/" },
-          { name: post.title },
-        ])}
+        nodes={[
+          articleNode({
+            type: "BlogPosting",
+            title: post.title,
+            summary: post.summary,
+            path: `/blog/${slug}/`,
+            published: post.date,
+            modified: post.date,
+            section: post.category,
+            keywords: post.tags,
+            sources: sourcesOf(post.html),
+          }),
+          breadcrumbNode([
+            { name: "홈", path: "/" },
+            { name: "불편함 노트", path: "/blog/" },
+            { name: post.title },
+          ]),
+        ]}
       />
     </>
   );
