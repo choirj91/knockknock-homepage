@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "회사 소개",
   description:
     "낰낰컴퍼니(Knock Knock Company)는 일상의 불편함을 편리함으로 바꾸는 소프트웨어를 만듭니다.",
-  alternates: { canonical: "/about/" },
-};
+  path: "/about/",
+});
 
 const values = [
   {

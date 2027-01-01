@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getAllPosts, formatDate } from "@/lib/blog";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "불편함 노트",
   description:
     "세상에 남아 있는 불편함을 찾아 기록합니다. 문제의 크기를 확인하고, 기존 해법이 어디서 멈췄는지 짚고, 우리라면 어떻게 풀지 적어둡니다.",
-  alternates: { canonical: "/blog/" },
-};
+  path: "/blog/",
+});
 
 export default function BlogIndex() {
   const posts = getAllPosts();

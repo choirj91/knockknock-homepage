@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CaseCard from "@/components/CaseCard";
+import JsonLd from "@/components/JsonLd";
 import { formatDate } from "@/lib/blog";
 import { categoryHref } from "@/lib/categories";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { formatMonth, getAllCases, getCase } from "@/lib/cases";
+import { neighborCases, relatedCases } from "@/lib/related";
+import { articleJsonLd, breadcrumbJsonLd, sourcesOf } from "@/lib/structured-data";
 
 const RELATED_COUNT = 3;
 
@@ -33,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: article.summary,
       url: `${SITE_URL}/cases/${slug}/`,
       publishedTime: article.date,
+      modifiedTime: article.updated ?? article.date,
       images: [{ url: `/cases/${slug}/og.jpg`, width: 1200, height: 675 }],
     },
     twitter: { card: "summary_large_image" },
@@ -44,25 +48,9 @@ export default async function CasePage({ params }: Props) {
   const article = getCase(slug);
   if (!article) notFound();
 
-  const others = getAllCases().filter((c) => c.slug !== slug);
-  const related = [
-    ...others.filter((c) => c.category === article.category),
-    ...others.filter((c) => c.category !== article.category),
-  ].slice(0, RELATED_COUNT);
-
-  const publisher = { "@type": "Organization", name: "낰낰컴퍼니", url: SITE_URL };
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.summary,
-    image: `${SITE_URL}/cases/${slug}/og.jpg`,
-    datePublished: article.date,
-    dateModified: article.date,
-    author: publisher,
-    publisher,
-    mainEntityOfPage: `${SITE_URL}/cases/${slug}/`,
-  };
+  const all = getAllCases();
+  const related = relatedCases(article, all, RELATED_COUNT);
+  const { newer, older } = neighborCases(article, all);
 
   return (
     <>
@@ -83,7 +71,15 @@ export default async function CasePage({ params }: Props) {
           </h1>
           <p className="mt-5 text-sm text-navy/60">
             낰낰컴퍼니,{" "}
-            <time dateTime={article.date}>{formatDate(article.date)}</time> 작성,
+            <time dateTime={article.date}>{formatDate(article.date)}</time> 작성,{" "}
+            {article.updated && (
+              <>
+                <time dateTime={article.updated}>
+                  {formatDate(article.updated)}
+                </time>{" "}
+                고침,{" "}
+              </>
+            )}
             읽는 데 {article.readingMinutes}분
           </p>
           {article.tags.length > 0 && (
@@ -110,15 +106,50 @@ export default async function CasePage({ params }: Props) {
             >
               admin@knockknock.company
             </a>
-            로 알려 주세요. 확인하고 고치겠습니다.
+            로 알려 주세요. 확인하고 고치겠습니다. 사례를 확인하는 방법과 AI를
+            쓰는 범위는{" "}
+            <a
+              href="/editorial/"
+              className="font-medium text-navy underline underline-offset-4"
+            >
+              편집 원칙
+            </a>
+            에 적었습니다.
           </p>
+          {(newer || older) && (
+            <nav
+              aria-label={`${article.category} 사례 이어 보기`}
+              className="mt-8 grid gap-4 sm:grid-cols-2"
+            >
+              {[
+                { label: "앞 사례", item: newer },
+                { label: "다음 사례", item: older },
+              ].map(
+                ({ label, item }) =>
+                  item && (
+                    <a
+                      key={label}
+                      href={`/cases/${item.slug}/`}
+                      className="group rounded-lg bg-white p-4 ring-1 ring-navy/10 transition hover:ring-violet"
+                    >
+                      <span className="text-[13px] text-navy/70">
+                        {article.category}, {label}
+                      </span>
+                      <span className="mt-1 block font-semibold leading-snug break-keep underline-offset-4 group-hover:underline">
+                        {item.title}
+                      </span>
+                    </a>
+                  ),
+              )}
+            </nav>
+          )}
         </article>
 
         {related.length > 0 && (
           <section className="border-t border-navy/10 bg-white">
             <div className="mx-auto max-w-6xl px-5 py-14">
               <h2 className="text-2xl font-extrabold tracking-tight">
-                다른 사례
+                비슷한 사례
               </h2>
               <ul className="mt-8 grid gap-8 sm:grid-cols-3">
                 {related.map((item) => (
@@ -132,11 +163,26 @@ export default async function CasePage({ params }: Props) {
         )}
       </main>
       <Footer />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd
+        data={articleJsonLd({
+          type: "Article",
+          title: article.title,
+          summary: article.summary,
+          path: `/cases/${slug}/`,
+          published: article.date,
+          modified: article.updated ?? article.date,
+          section: article.category,
+          keywords: article.tags,
+          image: `/cases/${slug}/og.jpg`,
+          sources: sourcesOf(article.html),
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "홈", path: "/" },
+          { name: article.category, path: categoryHref(article.category) },
+          { name: article.title },
+        ])}
       />
     </>
   );

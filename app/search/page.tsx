@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SearchResults from "@/components/SearchResults";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "사례 검색",
   description: "문제, 기술, 만든 사람으로 사례를 찾습니다.",
-  alternates: { canonical: "/search/" },
-  robots: { index: false, follow: true },
-};
+  path: "/search/",
+  index: false,
+});
 
 export default function SearchPage() {
   return (

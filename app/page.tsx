@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import {
   Box,
   CategoryBox,
@@ -14,7 +15,8 @@ import {
 import { products } from "@/data/products";
 import { getAllPosts } from "@/lib/blog";
 import { countTopics, getActiveCategories, getAllCases } from "@/lib/cases";
-import { SITE_NAME, SITE_URL, sharedOpenGraph } from "@/lib/site";
+import { SITE_NAME, sharedOpenGraph } from "@/lib/site";
+import { homeJsonLd } from "@/lib/structured-data";
 
 const NEW_COUNT = 5;
 const FASTEST_COUNT = 6;
@@ -26,14 +28,6 @@ const TOPIC_COUNT = 6;
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { ...sharedOpenGraph, url: "/" },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE_NAME,
-  url: `${SITE_URL}/`,
-  publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
 };
 
 export default function Home() {
@@ -140,12 +134,7 @@ export default function Home() {
         </Box>
       </main>
       <Footer />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={homeJsonLd()} />
     </div>
   );
 }

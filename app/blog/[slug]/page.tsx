@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import { getAllPosts, getPost, formatDate } from "@/lib/blog";
+import { SITE_URL, sharedOpenGraph } from "@/lib/site";
+import { articleJsonLd, breadcrumbJsonLd, sourcesOf } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,10 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: post.summary,
     alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: {
+      ...sharedOpenGraph,
       type: "article",
       title: post.title,
       description: post.summary,
-      url: `https://knockknock.company/blog/${post.slug}/`,
+      url: `${SITE_URL}/blog/${post.slug}/`,
       publishedTime: post.date,
     },
   };
@@ -33,18 +37,6 @@ export default async function BlogPost({ params }: Props) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.summary,
-    datePublished: post.date,
-    dateModified: post.date,
-    author: { "@type": "Organization", name: "낰낰컴퍼니" },
-    publisher: { "@type": "Organization", name: "낰낰컴퍼니" },
-    mainEntityOfPage: `https://knockknock.company/blog/${post.slug}/`,
-  };
 
   return (
     <>
@@ -118,9 +110,25 @@ export default async function BlogPost({ params }: Props) {
         </article>
       </main>
       <Footer />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        data={articleJsonLd({
+          type: "BlogPosting",
+          title: post.title,
+          summary: post.summary,
+          path: `/blog/${slug}/`,
+          published: post.date,
+          modified: post.date,
+          section: post.category,
+          keywords: post.tags,
+          sources: sourcesOf(post.html),
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "홈", path: "/" },
+          { name: "불편함 노트", path: "/blog/" },
+          { name: post.title },
+        ])}
       />
     </>
   );

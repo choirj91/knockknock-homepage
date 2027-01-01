@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "편집 원칙",
   description: `${SITE_NAME}가 사례를 고르고, 확인하고, 고치는 기준입니다. AI를 어디에 쓰는지도 밝힙니다.`,
-  alternates: { canonical: "/editorial/" },
-};
+  path: "/editorial/",
+});
 
 export default function EditorialPage() {
   return (

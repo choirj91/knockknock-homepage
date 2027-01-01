@@ -14,6 +14,8 @@ export interface CaseMeta {
   summary: string;
   /** Day the article was published here, YYYY-MM-DD */
   date: string;
+  /** Day the article was last corrected, when it differs from `date` */
+  updated?: string;
   /** Month the story itself happened, YYYY-MM */
   when: string;
   category: string;
@@ -79,6 +81,7 @@ function parse(file: string): { meta: CaseMeta; body: string } {
       title: String(data.title),
       summary: String(data.summary),
       date: toIsoDate(data.date),
+      updated: data.updated ? toIsoDate(data.updated) : undefined,
       when,
       category: String(data.category),
       tags: stringList(data.tags, "tags", file),

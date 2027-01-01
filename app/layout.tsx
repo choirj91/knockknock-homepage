@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   openGraph: sharedOpenGraph,
+  // Lets Google show the 1200px share image in Discover and image results.
+  robots: { index: true, follow: true, "max-image-preview": "large" },
 };
 
 export default function RootLayout({
@@ -24,6 +26,12 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={SITE_NAME}
+          href="/rss.xml"
+        />
         <link
           rel="stylesheet"
           as="style"
