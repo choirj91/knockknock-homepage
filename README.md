@@ -130,6 +130,6 @@ AdSense 가 "가치 없는 콘텐츠"로 두 번 반려한 이력이 있다. 뉴
 
 - 프론트매터: `title`, `summary`, `date`(실제로 올린 날), `when`(사례가 일어난 달, `"YYYY-MM"`), `category`(`lib/categories.ts` 에 있는 값), `tags`, `name`(짧은 이름)
 - 주제: `tech`, `maker`, `field` (배열). 선택: `built: { label, days }`(첫 버전까지 걸린 시간), `featured: true`(메인 대표 사례, 한 편만)
-- 그림: `public/cases/<slug>/hero.webp`, `1.webp`, `2.webp`, 작은 목록용 `thumb.webp`, 공유용 `og.jpg`
+- 그림: `public/cases/<slug>/hero.avif`, `1.avif`, `2.avif`, 작은 목록용 `thumb.webp`, 공유용 `og.jpg`
 - 글이 3편 미만인 분야 페이지는 noindex 이고 sitemap 에서 빠진다
 - 목록은 사례가 일어난 달의 최신순으로 나온다

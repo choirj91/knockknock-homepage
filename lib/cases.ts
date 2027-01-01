@@ -173,7 +173,7 @@ export function thumbUrl(slug: string): string {
 }
 
 export function coverUrl(slug: string): string {
-  return `/cases/${slug}/hero.webp`;
+  return `/cases/${slug}/hero.avif`;
 }
 
 export function formatMonth(when: string): string {
