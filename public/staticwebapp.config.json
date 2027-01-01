@@ -5,5 +5,8 @@
       "rewrite": "/404.html",
       "statusCode": 404
     }
+  },
+  "mimeTypes": {
+    ".avif": "image/avif"
   }
 }
