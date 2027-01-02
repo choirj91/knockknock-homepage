@@ -6,6 +6,7 @@ const links = [
   { href: "/cases/", label: "전체 사례" },
   { href: "/editorial/", label: "편집 원칙" },
   { href: "/editorial/#corrections", label: "정정 요청" },
+  { href: "/privacy/", label: "개인정보처리방침" },
 ];
 
 export default function Footer() {

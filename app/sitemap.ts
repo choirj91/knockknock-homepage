@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/blog/${p.slug}/`,
       lastModified: p.date,
     })),
-    ...["about", "products", "editorial"].map((path) => ({
+    ...["about", "products", "editorial", "privacy"].map((path) => ({
       url: `${SITE_URL}/${path}/`,
     })),
   ];

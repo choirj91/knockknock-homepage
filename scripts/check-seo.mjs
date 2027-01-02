@@ -14,8 +14,8 @@ const MAX_FILES = 15_000;
 const MAX_DEPTH = 4;
 /** Shown only for missing addresses, so it has no address or share tags of its own. */
 const ERROR_PAGES = ["/404.html", "/404/"];
-/** Google's ownership file is not a page. */
-const OWNERSHIP_FILE = /^google[0-9a-f]+\.html$/;
+/** Search engine ownership files are not pages. */
+const OWNERSHIP_FILE = /^(google|naver)[0-9a-f]+\.html$/;
 
 const problems = [];
 const expect = (ok, message) => ok || problems.push(message);
